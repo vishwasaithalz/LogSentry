@@ -37,6 +37,12 @@
 
 <p align="center"><a href="#-overview">Overview</a> · <a href="#-quick-start">Quick start</a> · <a href="#-example-workflow">Examples</a> · <a href="#-privacy--safety">Safety</a> · <a href="#-roadmap">Roadmap</a></p>
 
+## At a glance
+
+**Use case:** Review an authorized Windows Event Log export locally and spot authentication-failure bursts or account lockouts worth investigating. [See the investigation mode](#%EF%B8%8F-investigation-mode).
+
+**Try it:** `py -3 -m logsentry samples/security-events.json --investigate --format text` after cloning this repository. The sample is synthetic. LogSentry does not read live logs or declare an incident automatically.
+
 ## 🔍 Overview
 
 LogSentry is a small, local-first Python utility for importing, filtering, and summarising Windows Event Log data that you explicitly export. It is designed as a learning and triage helper, not an endpoint detection product.
