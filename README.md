@@ -39,7 +39,7 @@
 
 ## At a glance
 
-**Use case:** Review an authorized Windows Event Log export locally and spot authentication-failure bursts or account lockouts worth investigating. [See the investigation mode](#%EF%B8%8F-investigation-mode).
+**Use case:** Review an authorized Windows Event Log export locally and spot authentication-failure bursts or account lockouts worth investigating. See the Investigation mode section below..
 
 **Try it:** `py -3 -m logsentry samples/security-events.json --investigate --format text` after cloning this repository. The sample is synthetic. LogSentry does not read live logs or declare an incident automatically.
 
