@@ -43,6 +43,23 @@
 
 **Try it:** `py -3 -m logsentry samples/security-events.json --investigate --format text` after cloning this repository. The sample is synthetic. LogSentry does not read live logs or declare an incident automatically.
 
+## Real LogSentry CLI demonstration
+
+![Recorded LogSentry CLI analysis on synthetic Windows events](assets/demos/logsentry-real-demo.gif)
+
+This GIF is generated from **actual local Python CLI output** against the repository's synthetic event fixture, not a decorative simulation. It shows the full synthetic event summary, a 4625 event-ID filter, and investigation mode. No real security logs or personal data are used.
+
+To reproduce the demo locally:
+
+```bash
+python -m unittest discover -s tests -v
+python -m logsentry samples/security-events.json --investigate --format text
+python -m pip install Pillow==11.3.0
+python scripts/record-demo.py
+```
+
+The recorder generates `artifacts/logsentry-real-demo.gif`. The [automated recording workflow](.github/workflows/record-demo.yml) verifies tests and captures genuine CLI results before publishing the GIF.
+
 ## 🔍 Overview
 
 LogSentry is a small, local-first Python utility for importing, filtering, and summarising Windows Event Log data that you explicitly export. It is designed as a learning and triage helper, not an endpoint detection product.
