@@ -1,0 +1,48 @@
+name: Record authentic LogSentry demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "logsentry/**"
+      - "samples/security-events.json"
+      - "scripts/record-demo.py"
+      - ".github/workflows/record-demo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Install Pillow for demo rendering
+        run: python -m pip install Pillow==11.3.0
+      - name: Record actual CLI responses
+        run: python scripts/record-demo.py
+      - name: Preserve recorded evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: logsentry-real-cli-gif
+          path: artifacts/logsentry-real-demo.gif
+      - name: Publish GIF to repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p assets/demos
+          cp artifacts/logsentry-real-demo.gif assets/demos/logsentry-real-demo.gif
+          git add assets/demos/logsentry-real-demo.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: capture verified LogSentry CLI demo"
+            git push
+          fi
