@@ -39,9 +39,21 @@
 
 ## At a glance
 
-**Use case:** Review an authorized Windows Event Log export locally and spot authentication-failure bursts or account lockouts worth investigating. See the Investigation mode section below..
+**Use case:** Review an authorized Windows Event Log export locally and spot authentication-failure bursts or account lockouts worth investigating. See the Investigation mode section below.
 
 **Try it:** `py -3 -m logsentry samples/security-events.json --investigate --format text` after cloning this repository. The sample is synthetic. LogSentry does not read live logs or declare an incident automatically.
+
+## Browser investigation workspace
+
+Run from the repository root:
+
+```powershell
+py -3 -m http.server 8765 --bind 127.0.0.1 --directory web
+```
+
+Open http://127.0.0.1:8765/ in your browser. The workspace starts with a labeled synthetic training case and supports local JSON/CSV imports, filtering, timeline analysis, evidence inspection and report downloads. No log data is uploaded. CSV exports contain raw evidence and must be kept private.
+
+Run parser tests with `node --test web/core.test.mjs`. For browser acceptance, install `playwright==1.51.0` and Chromium, then run `python web/browser-test.py`.
 
 ## Real LogSentry CLI demonstration
 
@@ -143,6 +155,7 @@ This initial version is an offline parser. It is not a forensic suite, EDR, auto
 logsentry/       Parser, normalisation, filters and CLI
 samples/         Synthetic event data
 tests/           Offline unit tests
+web/             Browser investigation workspace and acceptance tests
 .github/         CI workflow
 ```
 
@@ -152,7 +165,7 @@ tests/           Offline unit tests
 - [ ] Improve field mapping and parser diagnostics.
 - [ ] Add investigation report export options.
 - [ ] Document an optional Windows export helper without collecting data automatically.
-- [ ] Add a small read-only dashboard only after the CLI behaviour is stable.
+- [x] Add a local browser investigation dashboard.
 
 ## 🤝 Contributing
 
