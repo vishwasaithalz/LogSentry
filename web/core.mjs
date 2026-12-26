@@ -22,7 +22,13 @@ export function normalize(raw,index){
 export function time(v){
  const s=String(v||"").trim(),ps=s.match(/^\/Date\((-?\d+)(?:[+-]\d{4})?\)\/$/);
  if(ps){const n=Number(ps[1]);return Number.isFinite(new Date(n).getTime())?n:null}
- if(!/^\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)?)?$/i.test(s))return null;
+ const match=s.match(/^(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d)(?::(\d\d)(?:\.\d+)?)?(?:Z|([+-])(\d\d):?(\d\d))?)?$/i);
+ if(!match)return null;
+ const [,year,month,day,hour,minute,second,,zoneHour,zoneMinute]=match;
+ const y=Number(year),m=Number(month),d=Number(day);
+ const leap=y%4===0&&(y%100!==0||y%400===0);
+ const days=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ if(m<1||m>12||d<1||d>days[m-1]||Number(hour||0)>23||Number(minute||0)>59||Number(second||0)>59||Number(zoneHour||0)>23||Number(zoneMinute||0)>59)return null;
  const n=Date.parse(/^\d{4}-\d\d-\d\d$/.test(s)?s+"T00:00:00Z":/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s.replace(" ","T")+"Z");
  return Number.isFinite(n)?n:null;
 }
