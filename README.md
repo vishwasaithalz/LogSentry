@@ -1,3 +1,9 @@
+# LogSentry
+
+**Turn a Windows event export into a local investigation starting point.** Import JSON or CSV, filter events, review suspicious patterns and export a report. The browser workspace processes files locally; findings are clues, not incident verdicts.
+
+[Open the investigation workspace](https://logsentry-workbench.vercel.app/) · [Run locally](#browser-investigation-workspace) · [CLI examples](#-quick-start) · [Investigation mode](#-investigation-mode)
+
 <!-- VISHWAS.EXE UNIFIED THEME START -->
 <p align="center"><a href="https://github.com/vishwasaithalz/LogSentry"><img src="https://raw.githubusercontent.com/vishwasaithalz/vishwasaithalz/main/assets/brand/vishwas-exe-logsentry.svg" width="100%" alt="VISHWAS.EXE uniform retro GitHub interface for LogSentry, created by Vishwas Aithal" /></a></p>
 <p align="center"><strong>VISHWAS.EXE / LogSentry</strong><br/>Local-first defensive Windows event learning<br/><sub>Designed and built by <strong>Vishwas Aithal</strong> · Same computer universe, its own personality</sub></p>
