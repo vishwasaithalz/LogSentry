@@ -38,7 +38,7 @@ export function csvRows(text){
  function record(){cell();if(row.some(v=>v.trim()!==""))rows.push(row);row=[];if(rows.length>MAX_EVENTS+1)throw Error("Maximum 50,000 events per import")}
  for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){value+='"';i++}else{quoted=false;closed=true}}else value+=c;continue}
  if(c===","){cell();continue}if(c==="\r"||c==="\n"){if(c==="\r"&&text[i+1]==="\n")i++;record();continue}
- if(c==='"'&&value===""&&!closed){quoted=true;continue}if(closed)throw Error("Unexpected character after closing CSV quote");value+=c}
+ if(c==='"'){if(value===""&&!closed){quoted=true;continue}throw Error("Unexpected CSV quote in unquoted field")}if(closed)throw Error("Unexpected character after closing CSV quote");value+=c}
  if(quoted)throw Error("Unterminated quoted CSV field");if(value!==""||row.length||closed)record();
  if(rows.length<2)throw Error("CSV needs a header row and at least one event");
  const names=rows.shift().map(x=>x.trim());if(names.some(x=>!x)||new Set(names.map(key)).size!==names.length)throw Error("CSV header names must be unique and non-empty");
