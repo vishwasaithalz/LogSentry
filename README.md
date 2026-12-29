@@ -191,3 +191,7 @@ Focused bug reports and reproducible test cases are welcome. Read [CONTRIBUTING.
 
 </div>
 <!-- KARMA VISUAL IDENTITY: END -->
+
+## Live review and reports
+
+See [usage and architecture](docs/usage.md) for `--watch`, `--report`, CSV exports, installation and testing.
